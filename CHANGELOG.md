@@ -1,0 +1,52 @@
+# Changelog
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
+and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
+
+## 2.1.1
+
+### Changed
+
+- Use public shipping core interface.
+
+## 2.1.0
+
+### Added
+
+- Admin panel returns feature for Magento Open Source.
+
+## 2.0.3
+
+### Fixed
+
+- Prevent CSP violations when loading the location finder map in checkout.
+- Prevent JS error in checkout, contributed by [falkone](https://github.com/falkone) via [PR #2](https://github.com/netresearch/module-shipping-ui/pull/2).
+- Prevent empty country dropdown in location finder.
+
+## 2.0.2
+
+### Fixed
+
+- Print service fee total on PDF sales documents.
+
+## 2.0.1
+
+### Fixed
+
+- Unset service selection when cart changes to contain only virtual products.
+
+## 2.0.0
+
+### Changed
+
+- Upgrade `netresearch/module-shipping-core` package to major version 2.
+- Work around [Dotdigitalgroup_Sms issue #1](https://github.com/dotmailer/dotmailer-magento2-extension-sms/issues/1)
+  by reading the input's error message instead of accessing the now unavailable validation result.
+- Refresh service box data when entering or refreshing the checkout page.
+- Add class attribute to service box markup for carrier identification.
+
+## 1.0.0
+
+Initial release
+
