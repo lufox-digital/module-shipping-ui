@@ -241,6 +241,22 @@
                         margin-left: 5px;
                         top: -7px;
                     }
+
+                    // Keep the checkbox label inline, not inline-block, so the icon follows its
+                    // last word. An inline-block label that wraps takes the full width and pushes
+                    // the icon to the next line, where the offset above lets it overlap the text.
+                    .choice.nrshipping-checkbox {
+                        display: inline;
+
+                        + .admin__field-tooltip {
+                            margin-top: 0;
+                            vertical-align: middle;
+
+                            .admin__field-tooltip-action {
+                                top: 0;
+                            }
+                        }
+                    }
                 }
 
                 &:not(.nrshipping-checkbox) {
@@ -290,10 +306,6 @@
 
             .field-note {
                 display: none;
-            }
-
-            .choice.nrshipping-checkbox {
-                display: inline-block;
             }
 
             .admin__field-tooltip {
