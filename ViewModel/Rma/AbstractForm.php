@@ -178,9 +178,7 @@ abstract class AbstractForm implements ArgumentInterface
         $storeId = $this->orderProvider->getOrder()->getStoreId();
         $carrierCodes = $this->returnShipmentConfig->getCarrierCodes();
         $carrierNames = array_map(
-            function (string $carrierCode) use ($storeId) {
-                return $this->carrierConfig->getTitle($carrierCode, $storeId);
-            },
+            fn(string $carrierCode) => $this->carrierConfig->getTitle($carrierCode, $storeId),
             $carrierCodes
         );
 

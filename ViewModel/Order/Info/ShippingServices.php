@@ -250,9 +250,7 @@ class ShippingServices implements ArgumentInterface
 
         foreach ($selections as $selection) {
             $serviceOption = $serviceOptions[$selection->getShippingOptionCode()];
-            $hasLocationFinderInputs = static function (InputInterface $input) {
-                return $input->getInputType() === Codes::INPUT_TYPE_LOCATION_FINDER;
-            };
+            $hasLocationFinderInputs = (static fn(InputInterface $input) => $input->getInputType() === Codes::INPUT_TYPE_LOCATION_FINDER);
 
             if ($serviceOption && array_filter($serviceOption->getInputs(), $hasLocationFinderInputs)) {
                 return $serviceOption->getInputs();

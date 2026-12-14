@@ -64,10 +64,8 @@ class AdditionalFee implements ArgumentInterface
      */
     private function getDisplayObject($source): DisplayObject
     {
-        if ($this->displayObject === null) {
-            /** @var DisplayObject displayObject */
-            $this->displayObject = $this->total->createTotalDisplayObject($source);
-        }
+        /** @var DisplayObject displayObject */
+        $this->displayObject ??= $this->total->createTotalDisplayObject($source);
 
         return $this->displayObject;
     }

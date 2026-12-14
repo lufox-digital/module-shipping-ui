@@ -30,9 +30,7 @@ class CountrySelect extends Data
         string $name = 'country_id',
         string $id = 'country'
     ): Select {
-        if ($value === null) {
-            $value = $this->getCountryId();
-        }
+        $value ??= $this->getCountryId();
 
         $options = $this->getCountryCollection()
                         ->setForegroundCountries($this->getTopDestinations())
