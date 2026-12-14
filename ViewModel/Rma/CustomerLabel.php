@@ -73,9 +73,7 @@ class CustomerLabel implements ArgumentInterface
     {
         return array_filter(
             $this->getDocuments(),
-            function (DocumentInterface $document) {
-                return ($document->getMediaType() === 'application/pdf');
-            }
+            fn(DocumentInterface $document) => $document->getMediaType() === 'application/pdf'
         );
     }
 
@@ -86,9 +84,7 @@ class CustomerLabel implements ArgumentInterface
     {
         return array_filter(
             $this->getDocuments(),
-            function (DocumentInterface $document) {
-                return ($document->getMediaType() === 'image/png');
-            }
+            fn(DocumentInterface $document) => $document->getMediaType() === 'image/png'
         );
     }
 
