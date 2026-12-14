@@ -106,13 +106,16 @@ define([
         if (combinationRule.action === 'add') {
             /**
              * For "add" rules, create the sum of the source values.
+             * Round once to four decimals (Magento's weight precision) to drop
+             * floating point noise, never per step: rounding to two decimals
+             * made package weights smaller than the declared item weights.
              */
-            newValue = String(sourceValues.reduce(
+            newValue = String(Number(sourceValues.reduce(
                 function (carry, value) {
-                    return (Number(carry) + Number(value)).toFixed(2);
+                    return carry + Number(value);
                 },
                 0
-            ));
+            ).toFixed(4)));
         } else if (combinationRule.action === 'concat') {
             /**
              * For "concat" rules, concatenate the source values.
