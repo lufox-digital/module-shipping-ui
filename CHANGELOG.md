@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+### Changed
+
+- Name Lufox Digital GmbH as author and support contact
+
 ### Fixed
 
 - Keep summed package weights and customs values in the packaging popup at the precision of their items; rounding to
@@ -78,13 +82,13 @@ Magento 2.4.7 compatibility release
 
 ### Fixed
 
-- Stop suppressing downstream place-order errors in checkout, reported via [#8](https://github.com/netresearch/module-shipping-ui/issues/8).
+- Stop suppressing downstream place-order errors in checkout, reported via [#8](https://github.com/lufox-digital/module-shipping-ui/issues/8).
 
 ## 2.4.2
 
 ### Fixed
 
-- Replace self-closing tags in Knockout templates, reported via [#7](https://github.com/netresearch/module-shipping-ui/issues/7).
+- Replace self-closing tags in Knockout templates, reported via [#7](https://github.com/lufox-digital/module-shipping-ui/issues/7).
 
 ## 2.4.1
 
@@ -106,14 +110,14 @@ Magento 2.4.7 compatibility release
 
 ### Fixed
 
-- Remove invalid LESS extend, reported via issue [#6](https://github.com/netresearch/module-shipping-ui/issues/6).
+- Remove invalid LESS extend, reported via issue [#6](https://github.com/lufox-digital/module-shipping-ui/issues/6).
 - Render services with "radioset" input type
 
 ## 2.3.1
 
 ### Fixed
 
-- Replace deprecated XHR callback in checkout, reported via issue [#5](https://github.com/netresearch/module-shipping-ui/issues/5).
+- Replace deprecated XHR callback in checkout, reported via issue [#5](https://github.com/lufox-digital/module-shipping-ui/issues/5).
 
 ## 2.3.0
 
@@ -131,7 +135,7 @@ Magento 2.4.4 compatibility release
 
 ### Fixed
 
-- Display selected shipping services in batch emails, reported via issue [#4](https://github.com/netresearch/module-shipping-ui/issues/4).
+- Display selected shipping services in batch emails, reported via issue [#4](https://github.com/lufox-digital/module-shipping-ui/issues/4).
 
 ## 2.2.0
 
@@ -161,7 +165,7 @@ Magento 2.4.4 compatibility release
 ### Fixed
 
 - Prevent CSP violations when loading the location finder map in checkout.
-- Prevent JS error in checkout, contributed by [falkone](https://github.com/falkone) via [PR #2](https://github.com/netresearch/module-shipping-ui/pull/2).
+- Prevent JS error in checkout, contributed by [falkone](https://github.com/falkone) via [PR #2](https://github.com/lufox-digital/module-shipping-ui/pull/2).
 - Prevent empty country dropdown in location finder.
 
 ## 2.0.2

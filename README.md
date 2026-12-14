@@ -1,7 +1,7 @@
-Netresearch UI Extension
+Lufox UI Extension
 ========================
 
-The Netresearch UI package provides the presentation layer within the Magento 2 application for all custom functionality of the Netresearch Shipping Core module.
+The Lufox UI package provides the presentation layer within the Magento 2 application for all custom functionality of the Lufox Shipping Core module.
                           
 This module should not be required directly or used standalone. All functionality provided will be activated through the Netresearch_ShippingCore module.
 
@@ -23,4 +23,4 @@ License
 Copyright
 ---------
 
-(c) 2024 Netresearch DTT GmbH
+Copyright (c) 2024-2026 [Lufox Digital GmbH](https://www.lufox.de/)
