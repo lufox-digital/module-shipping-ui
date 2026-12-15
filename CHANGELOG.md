@@ -5,21 +5,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 
-## Unreleased
-
-### Changed
-
-- Name Lufox Digital GmbH as author and support contact
+## 2.8.2
 
 ### Fixed
 
 - Keep summed package weights and customs values in the packaging popup at the precision of their items; rounding to
   two decimals per item could make a package weigh less than its items
-
-## 2.8.1
-
-### Fixed
-
 - Keep tooltip icons in the packaging popup behind checkbox labels that wrap on narrow windows
 
 ## 2.8.0
