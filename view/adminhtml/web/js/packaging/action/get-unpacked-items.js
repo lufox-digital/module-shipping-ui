@@ -1,7 +1,8 @@
 define([
     'underscore',
-    'Netresearch_ShippingUi/js/packaging/model/shipment-data'
-], function (_, shipmentData) {
+    'Netresearch_ShippingUi/js/packaging/model/shipment-data',
+    'Netresearch_ShippingUi/js/model/number-input'
+], function (_, shipmentData, numberInput) {
     "use strict";
 
     /**
@@ -16,7 +17,7 @@ define([
             var qtyPacked = selections.reduce(function (carry, selection) {
                 var itemSelection = selection['items'][item.id];
 
-                return carry + Number(itemSelection ? itemSelection['itemDetails']['qty'] : 0);
+                return carry + numberInput.toNumber(itemSelection ? itemSelection['itemDetails']['qty'] : 0);
             }, 0);
 
             availableItems.push(_.extend({}, item, {qty: item.qty - qtyPacked, qtyToShip: Number(item.qty)}));

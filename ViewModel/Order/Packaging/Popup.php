@@ -13,6 +13,7 @@ use Magento\Framework\Registry;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Sales\Api\Data\ShipmentInterface;
 use Magento\Sales\Model\Order\Shipment;
+use Netresearch\ShippingCore\Api\PackagingPopup\PackagePreviewInterface;
 use Netresearch\ShippingCore\Model\ShippingSettings\PackagingDataProvider;
 use Netresearch\ShippingCore\Model\ShippingSettings\ShippingDataHydrator;
 
@@ -65,7 +66,8 @@ class Popup implements ArgumentInterface
         Registry $registry,
         PackagingDataProvider $packageDataProvider,
         ShippingDataHydrator $hydrator,
-        UrlInterface $urlBuilder
+        UrlInterface $urlBuilder,
+        private readonly PackagePreviewInterface $packagePreview
     ) {
         $this->registry = $registry;
         $this->packageDataProvider = $packageDataProvider;
@@ -99,6 +101,33 @@ class Popup implements ArgumentInterface
         }
 
         return $this->data;
+    }
+
+    /**
+     * The endpoint that computes package values with the carrier's code while the popup is edited.
+     *
+     * @return string
+     */
+    public function getPreviewUrl(): string
+    {
+        $params = ['order_id' => $this->getShipment()->getOrderId()];
+        if ($this->getShipment()->getId() !== null) {
+            $params['shipment_id'] = $this->getShipment()->getId();
+        }
+
+        return $this->urlBuilder->getUrl('nrshipping/order_shipment/preview', $params);
+    }
+
+    /**
+     * The hidden inputs that mark the carrier's computed inputs as set by hand.
+     *
+     * @return array<string, string>
+     */
+    public function getPreviewEditedFlags(): array
+    {
+        $carrierCode = (string) $this->getShipment()->getOrder()->getShippingMethod(true)->getData('carrier_code');
+
+        return $this->packagePreview->getEditedFlags($carrierCode);
     }
 
     /**

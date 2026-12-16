@@ -40,6 +40,9 @@
 <div class="message error" text="error"></div>
 <!-- /ko -->
 <!-- /ko -->
+<!-- ko foreach: { data: previewNotices, as: 'notice' } -->
+<div class="message notice" text="notice"></div>
+<!-- /ko -->
 <div id="grid_tab" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
     <ul class="tabs-horiz ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all" role="tablist"
         data-bind="visible: packages().length > 1, foreach: { data: packages, as: 'package' }">

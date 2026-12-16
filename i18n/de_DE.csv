@@ -45,6 +45,9 @@ No,Nein
 Partial,"Teilweise verarbeitet"
 Pending,Ausstehend
 "Phone Number",Telefon
+"Please enter a number greater than 0.","Bitte geben Sie eine Zahl größer als 0 ein."
+"Please enter a number of at least 0 with at most {0} decimals.","Bitte geben Sie eine Zahl ab 0 mit höchstens {0} Nachkommastellen ein."
+"Please enter a number of at most {0}.","Bitte geben Sie eine Zahl bis höchstens {0} ein."
 "Please select a region, state or province.","Bitte wählen Sie eine Region, ein Bundesland oder eine Provinz aus."
 Postcode,Postleitzahl
 Processed,Verarbeitet

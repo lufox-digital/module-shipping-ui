@@ -1,5 +1,7 @@
 define([
-    'Magento_Ui/js/lib/validation/rules'
+    'Magento_Ui/js/lib/validation/rules',
+    /* loads the validator with its mixin, which adds the nrshipping-* rules to the rules list */
+    'Magento_Ui/js/lib/validation/validator'
 ], function (rulesList) {
     'use strict';
 

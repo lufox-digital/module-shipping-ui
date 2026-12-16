@@ -89,6 +89,7 @@ define([
      * @typedef {{
      *     source_item_input_code: string,
      *     additional_source_input_codes: string[],
+     *     precision: ?number,
      *     action: string,
      * }} NrShippingItemCombinationRule
      *

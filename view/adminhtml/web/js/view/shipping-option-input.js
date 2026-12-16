@@ -4,14 +4,16 @@ define([
     'Netresearch_ShippingUi/js/action/shipping-option/validation/enforce-compatibility',
     'Netresearch_ShippingUi/js/packaging/model/value-maps',
     'Netresearch_ShippingUi/js/packaging/model/item-combination-rules',
-    'Netresearch_ShippingUi/js/model/shipping-settings'
+    'Netresearch_ShippingUi/js/model/shipping-settings',
+    'Netresearch_ShippingUi/js/packaging/model/package-preview'
 ], function (
     Component,
     selections,
     enforceCompatibility,
     valueMaps,
     itemCombinationRules,
-    shippingSettings
+    shippingSettings,
+    packagePreview
 ) {
     'use strict';
 
@@ -110,6 +112,12 @@ define([
             );
 
             enforceCompatibility();
+            packagePreview.onInputChange(
+                this.section,
+                this.shippingOption.code,
+                this.shippingOptionInput.code,
+                newValue
+            );
         },
 
         /**

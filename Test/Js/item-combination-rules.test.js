@@ -19,6 +19,12 @@ const MODULE_FILE = path.join(
     __dirname,
     '../../view/adminhtml/web/js/packaging/model/item-combination-rules.js'
 );
+const NUMBER_INPUT_FILE = path.join(__dirname, '../../view/base/web/js/model/number-input.js');
+
+/** The number input model the module uses, loaded from its source. */
+let numberInputFactory;
+vm.runInNewContext(fs.readFileSync(NUMBER_INPUT_FILE, 'utf8'), {define: (deps, fn) => { numberInputFactory = fn; }});
+const numberInput = numberInputFactory();
 
 /** The parts of underscore the module uses. */
 const underscore = {
@@ -60,9 +66,9 @@ function loadWithItems(items) {
         factory = fn;
     };
     vm.runInNewContext(fs.readFileSync(MODULE_FILE, 'utf8'), {define, console});
-    const rules = factory(underscore, selections, shippingSettings, registry);
+    const rules = factory(underscore, selections, shippingSettings, registry, numberInput);
 
-    return (sourceInput) => {
+    return (sourceInput, precision) => {
         rules.apply([{
             code: 'packageDetails',
             inputs: [{
@@ -70,7 +76,8 @@ function loadWithItems(items) {
                 item_combination_rule: {
                     action: 'add',
                     source_item_input_code: sourceInput,
-                    additional_source_input_codes: []
+                    additional_source_input_codes: [],
+                    precision: precision
                 }
             }]
         }]);
@@ -82,7 +89,7 @@ function loadWithItems(items) {
 function item(qty, weight, customsValue) {
     return {
         itemDetails: {qty: qty, weight: weight},
-        itemCustoms: {customsValue: customsValue}
+        itemCustoms: {customsValue: customsValue, postalChargesShare: customsValue}
     };
 }
 
@@ -114,4 +121,34 @@ test('items without quantity are not added', () => {
     const apply = loadWithItems({11: item(0, 5, 1), 12: item(1, 0.101, 1)});
 
     assert.equal(Number(apply('itemDetails.weight')), 0.101);
+});
+
+test('package customs value with precision 2 is shown in cents', () => {
+    const apply = loadWithItems({11: item(1, 1, 6.6666666666667)});
+
+    assert.equal(apply('itemCustoms.customsValue', 2), '6.67');
+});
+
+test('whole amounts with precision 2 keep two decimals', () => {
+    const apply = loadWithItems({11: item(2, 1, 10)});
+
+    assert.equal(apply('itemCustoms.customsValue', 2), '20.00');
+});
+
+test('postal charges shares with precision 2 sum to cents', () => {
+    const apply = loadWithItems({11: item(1, 1, 0.5544), 12: item(2, 1, 0.5544)});
+
+    assert.equal(apply('itemCustoms.postalChargesShare', 2), '1.66');
+});
+
+test('weights typed with a comma are summed', () => {
+    const apply = loadWithItems({11: item('2', '0,255', 1), 12: item('1', '0,333', 1)});
+
+    assert.equal(Number(apply('itemDetails.weight')), 0.843);
+});
+
+test('a value that cannot be read does not turn the sum into NaN', () => {
+    const apply = loadWithItems({11: item(1, 'abc', 1), 12: item(1, '0.101', 1)});
+
+    assert.equal(apply('itemDetails.weight'), '0.101');
 });

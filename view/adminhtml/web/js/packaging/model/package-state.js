@@ -3,8 +3,9 @@ define([
     'ko',
     'Netresearch_ShippingUi/js/model/shipping-option/selections',
     'Netresearch_ShippingUi/js/packaging/action/get-unpacked-items',
-    'uiRegistry'
-], function (_, ko, selections, getUnpackedItems, registry) {
+    'uiRegistry',
+    'Netresearch_ShippingUi/js/model/number-input'
+], function (_, ko, selections, getUnpackedItems, registry, numberInput) {
     'use strict';
 
     var packages = ko.observableArray([]),
@@ -64,7 +65,7 @@ define([
                 var qtyValue = getInputValueFromDom('qty', itemId);
 
                 if (qtyValue !== "") {
-                    packageSelection['items'][itemId]['itemDetails']['qty'] = Number(qtyValue);
+                    packageSelection['items'][itemId]['itemDetails']['qty'] = numberInput.toNumber(qtyValue);
                 }
             });
 
@@ -109,7 +110,7 @@ define([
             var newItemSelection,
                 existingPackageWithItem;
 
-            if (Number(item.qty) === 0) {
+            if (numberInput.toNumber(item.qty) === 0) {
                 // items with only 0 qty available are not added to the new package.
                 return;
             }

@@ -1,8 +1,9 @@
 define([
     'underscore',
     'mage/translate',
-    'Magento_Ui/js/lib/validation/utils'
-], function (_, $t, utils) {
+    'Magento_Ui/js/lib/validation/utils',
+    'Netresearch_ShippingUi/js/model/number-input'
+], function (_, $t, utils, numberInput) {
     'use strict';
 
     /**
@@ -87,6 +88,54 @@ define([
                 return utils.isBetween(numValue, params[0], params[1]);
             },
             $t('Item quantity must be between {0} and {1}.')
+        );
+
+        /**
+         * Validator for numbers of at least 0 with at most the given number of decimals.
+         * Accepts a comma as decimal separator, as the server does.
+         */
+        validator.addRule(
+            'nrshipping-validate-decimal',
+            /**
+             * @param {string} value
+             * @param {string|number} maxDecimals
+             * @return {boolean}
+             */
+            function (value, maxDecimals) {
+                return utils.isEmptyNoTrim(value) || numberInput.isValid(value, Number(maxDecimals));
+            },
+            $t('Please enter a number of at least 0 with at most {0} decimals.')
+        );
+
+        /**
+         * Validator for numbers greater than 0 that accepts a comma as decimal separator.
+         */
+        validator.addRule(
+            'nrshipping-validate-greater-than-zero',
+            /**
+             * @param {string} value
+             * @return {boolean}
+             */
+            function (value) {
+                return utils.isEmptyNoTrim(value) || numberInput.parse(value) > 0;
+            },
+            $t('Please enter a number greater than 0.')
+        );
+
+        /**
+         * Validator for numbers of at most the given value that accepts a comma as decimal separator.
+         */
+        validator.addRule(
+            'nrshipping-validate-max',
+            /**
+             * @param {string} value
+             * @param {string|number} max
+             * @return {boolean}
+             */
+            function (value, max) {
+                return utils.isEmptyNoTrim(value) || numberInput.parse(value) <= Number(max);
+            },
+            $t('Please enter a number of at most {0}.')
         );
 
         return validator;

@@ -1,8 +1,9 @@
 define([
     'underscore',
     'Netresearch_ShippingUi/js/model/shipping-option/selections',
-    'uiRegistry'
-], function (_, selectionsModel, registry) {
+    'uiRegistry',
+    'Netresearch_ShippingUi/js/model/number-input'
+], function (_, selectionsModel, registry, numberInput) {
     'use strict';
 
     /**
@@ -27,7 +28,7 @@ define([
         }
         qtyInOtherPackages = _.reduce(otherPackages, function (memo, singlePackage) {
             if (singlePackage.items[itemId]) {
-                return memo + Number(singlePackage.items[itemId].itemDetails.qty);
+                return memo + numberInput.toNumber(singlePackage.items[itemId].itemDetails.qty);
             }
             return memo;
         }, 0);
@@ -51,7 +52,7 @@ define([
         if (!onlyCurrentItemInPackage) {
             otherItemsQty = _.reduce(selections.items, function (memo, item, key) {
                 if (Number(key) !== itemId) {
-                    return memo + Number(item.itemDetails.qty);
+                    return memo + numberInput.toNumber(item.itemDetails.qty);
                 }
                 return memo;
             }, 0);

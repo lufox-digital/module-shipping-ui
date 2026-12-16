@@ -20,6 +20,8 @@ $viewModel = $block->getData('popup_view_model');
                         "config": {
                             "shippingSettings": <?= /* @noEscape */ json_encode($viewModel->getShippingSettings()) ?>,
                             "submitUrl": "<?= $escaper->escapeUrl($viewModel->getSubmitUrl()) ?>",
+                            "previewUrl": "<?= $escaper->escapeUrl($viewModel->getPreviewUrl()) ?>",
+                            "previewEditedFlags": <?= /* @noEscape */ json_encode((object) $viewModel->getPreviewEditedFlags()) ?>,
                             "successRedirect": "<?= $escaper->escapeUrl($viewModel->getSuccessRedirectUrl()) ?>"
                         }
                     }

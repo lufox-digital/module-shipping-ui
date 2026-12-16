@@ -8,7 +8,8 @@ define([
     'Netresearch_ShippingUi/js/packaging/model/package-state',
     'Netresearch_ShippingUi/js/packaging/model/shipment-data',
     'Netresearch_ShippingUi/js/model/shipping-option/selections',
-], function (_, Component, layout, utils, $t, registry, packageState, shipmentData, selections) {
+    'Netresearch_ShippingUi/js/model/number-input'
+], function (_, Component, layout, utils, $t, registry, packageState, shipmentData, selections, numberInput) {
     'use strict';
 
     var getItemsToDisplay = function () {
@@ -21,7 +22,7 @@ define([
                     return availableItem.id === Number(itemId);
                 });
 
-                item.qty += Number(itemSelection.itemDetails.qty);
+                item.qty += numberInput.toNumber(itemSelection.itemDetails.qty);
             });
         }
         return availableItems.filter(function (item) {

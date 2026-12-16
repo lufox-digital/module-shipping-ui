@@ -45,6 +45,9 @@ No,No
 Partial,Partial
 Pending,Pending
 "Phone Number","Phone Number"
+"Please enter a number greater than 0.","Please enter a number greater than 0."
+"Please enter a number of at least 0 with at most {0} decimals.","Please enter a number of at least 0 with at most {0} decimals."
+"Please enter a number of at most {0}.","Please enter a number of at most {0}."
 "Please select a region, state or province.","Please select a region, state or province."
 Postcode,Postcode
 Processed,Processed

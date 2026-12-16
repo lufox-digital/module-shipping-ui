@@ -14,6 +14,8 @@ define([
     'Netresearch_ShippingUi/js/action/shipping-option/validation/enforce-compatibility',
     'Netresearch_ShippingUi/js/packaging/model/item-quantity',
     'Netresearch_ShippingUi/js/packaging/model/item-combination-rules',
+    'Netresearch_ShippingUi/js/model/number-input',
+    'Netresearch_ShippingUi/js/packaging/model/package-preview',
 ], function (
     _,
     Component,
@@ -29,7 +31,9 @@ define([
     validateCompatibility,
     enforceCompatibility,
     itemQuantity,
-    itemCombinationRules
+    itemCombinationRules,
+    numberInput,
+    packagePreview
 ) {
     'use strict';
 
@@ -42,6 +46,8 @@ define([
             template: 'Netresearch_ShippingUi/packaging/control',
             errors: [],
             submitUrl: '',
+            previewUrl: '',
+            previewEditedFlags: {},
             successRedirect: '',
             shippingSettingsController: true,
         },
@@ -49,6 +55,7 @@ define([
         packages: packageState.packages,
         currentPackage: packageState.currentPackage,
         disableAddPackage: packageState.allItemsPackaged,
+        previewNotices: packagePreview.notices,
         disableSave: function () {
             /** Using a computed observable to invert the value of allItemsPackaged */
             return !packageState.allItemsPackaged();
@@ -199,7 +206,7 @@ define([
             // remove all items with 0 quantity
             data = data.map(function (selection) {
                 selection.items = _.omit(selection.items, function (item) {
-                    return Number(item.itemDetails.qty) === 0;
+                    return numberInput.toNumber(item.itemDetails.qty) === 0;
                 });
                 return selection;
             });
@@ -244,6 +251,7 @@ define([
             if (packageState.allItemsPackaged() === false) {
                 packageState.newPackage();
                 self.reset();
+                packagePreview.schedule();
 
                 /** Apply item combination rules once to establish initial state */
                 itemCombinationRules.apply(
@@ -264,6 +272,7 @@ define([
                  */
                 packageState.switchPackage(packageToSwitchTo);
                 self.reset();
+                packagePreview.schedule();
             }
         },
 
@@ -285,7 +294,10 @@ define([
                  * If opened, reinitialize rendering and create a new package with all available items
                  */
                 self.initShipmentItems();
+                packagePreview.init(self.previewUrl, self.previewEditedFlags);
                 this.newPackage();
+                // after the package's inputs have put their values into the selections
+                packagePreview.schedule();
             } else {
                 /**
                  * If closed, remove all previous data selections, as qtys of the items to ship can change

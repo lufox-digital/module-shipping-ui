@@ -2,8 +2,9 @@ define([
     'underscore',
     'Netresearch_ShippingUi/js/model/shipping-option/selections',
     'Netresearch_ShippingUi/js/model/shipping-settings',
-    'uiRegistry'
-], function (_, selections, shippingSettings, registry) {
+    'uiRegistry',
+    'Netresearch_ShippingUi/js/model/number-input'
+], function (_, selections, shippingSettings, registry, numberInput) {
     'use strict';
 
     var getInputValueFromShippingSettings = function (optionCode, inputCode, itemId) {
@@ -64,7 +65,7 @@ define([
 
             /** Multiply with item qty if we have an "add" rule. */
             if (combinationRule.action === 'add') {
-                value = Number(value) * Number(item.itemDetails.qty);
+                value = numberInput.toNumber(value) * numberInput.toNumber(item.itemDetails.qty);
             }
 
             sourceValues.push(value);
@@ -106,16 +107,25 @@ define([
         if (combinationRule.action === 'add') {
             /**
              * For "add" rules, create the sum of the source values.
-             * Round once to four decimals (Magento's weight precision) to drop
-             * floating point noise, never per step: rounding to two decimals
+             * Round once, never per step: rounding to two decimals per step
              * made package weights smaller than the declared item weights.
+             * With a precision (e.g. 2 for amounts), show exactly that many decimals.
+             * Without, round to four decimals (Magento's weight precision) to drop
+             * floating point noise.
              */
-            newValue = String(Number(sourceValues.reduce(
+            var sum = sourceValues.reduce(
                 function (carry, value) {
-                    return carry + Number(value);
+                    return carry + numberInput.toNumber(value);
                 },
                 0
-            ).toFixed(4)));
+            );
+            var precision = combinationRule.precision;
+
+            if (precision !== null && precision !== undefined) {
+                newValue = sum.toFixed(Number(precision));
+            } else {
+                newValue = String(Number(sum.toFixed(4)));
+            }
         } else if (combinationRule.action === 'concat') {
             /**
              * For "concat" rules, concatenate the source values.
