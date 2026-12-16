@@ -5,6 +5,20 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 
+## 2.9.0
+
+### Added
+
+- Show the package values the carrier computes on the server, and its notices, in the packaging popup
+
+### Changed
+
+- Accept a comma as decimal separator for numbers in the packaging popup
+
+### Fixed
+
+- Show summed customs values in the packaging popup with two decimals
+
 ## 2.8.2
 
 ### Fixed
